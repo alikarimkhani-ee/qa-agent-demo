@@ -39,15 +39,17 @@ keep it small and readable.
 - Two things are deliberately planted in `data/`: a struck-through (deleted)
   requirement and a password-length contradiction (8 vs 6). Tests and the demo
   depend on both — don't remove them.
-- Prefer stdlib. Only add a dependency (e.g. `boto3` for real Bedrock) when a
-  task genuinely needs it, and say so.
+- Prefer stdlib. Only add a dependency (e.g. `anthropic[bedrock]` for real
+  Bedrock) when a task genuinely needs it, and say so.
 
 ## Swapping in a real model
 
-`llm.py` has `BedrockLLM` with the same interface as `MockLLM`. To use it:
-`pip install boto3`, configure AWS creds, then in `run_demo.py` swap
-`MockLLM()` for `BedrockLLM(region="eu-west-2")`. Real token counts then flow
-through from Bedrock's `usage` block instead of the estimator.
+`llm.py` has `BedrockLLM` with the same interface as `MockLLM` — it uses the
+Anthropic SDK's Bedrock client and defaults to the Claude Sonnet 4.6
+foundation model (`anthropic.claude-sonnet-4-6`). To use it:
+`pip install "anthropic[bedrock]"`, configure AWS creds, then in `run_demo.py`
+swap `MockLLM()` for `BedrockLLM(region="eu-west-2")`. Real token counts then
+flow through from the API's `usage` block instead of the estimator.
 
 ## Style
 

@@ -93,23 +93,19 @@ class MockLLM:
 
 # --------------------------------------------------------------------------- #
 # Real Bedrock seam - drop-in replacement, same .invoke(prompt) interface.
-# Requires: pip install boto3  + AWS credentials with Bedrock access.
+# Requires: pip install "anthropic[bedrock]"  + AWS credentials with Bedrock access.
 # --------------------------------------------------------------------------- #
 class BedrockLLM:  # pragma: no cover  (not exercised in the offline demo)
     def __init__(self, model_id="anthropic.claude-sonnet-4-6", region="eu-west-2"):
-        import boto3
+        from anthropic import AnthropicBedrock
         self.model_id = model_id
-        self.client = boto3.client("bedrock-runtime", region_name=region)
+        self.client = AnthropicBedrock(aws_region=region)
 
     def invoke(self, prompt: str) -> Completion:
-        import json
-        body = json.dumps({
-            "anthropic_version": "bedrock-2023-05-31",
-            "max_tokens": 1024,
-            "messages": [{"role": "user", "content": prompt}],
-        })
-        resp = self.client.invoke_model(modelId=self.model_id, body=body)
-        data = json.loads(resp["body"].read())
-        text = "".join(b.get("text", "") for b in data.get("content", []))
-        u = data.get("usage", {})
-        return Completion(text=text, usage=Usage(u.get("input_tokens", 0), u.get("output_tokens", 0)))
+        resp = self.client.messages.create(
+            model=self.model_id,
+            max_tokens=1024,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        text = "".join(b.text for b in resp.content if b.type == "text")
+        return Completion(text=text, usage=Usage(resp.usage.input_tokens, resp.usage.output_tokens))

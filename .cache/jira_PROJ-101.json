@@ -1,0 +1,11 @@
+{
+  "key": "PROJ-101",
+  "summary": "User login with email and password",
+  "status": "In Progress",
+  "acceptance_criteria": [
+    "Users can log in with a valid email and password.",
+    "Password minimum length is 6 characters.",
+    "Account is locked after 5 failed login attempts.",
+    "A logged-in session expires after 30 minutes of inactivity."
+  ]
+}

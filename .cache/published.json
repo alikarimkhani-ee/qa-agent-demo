@@ -1,0 +1,50 @@
+{
+  "e7c7423541": {
+    "title": "Users can log in with a valid email and password.",
+    "requirement": "Users can log in with a valid email and password.",
+    "action": "Submit valid input for this requirement",
+    "expected": "Requirement is satisfied"
+  },
+  "438210c682": {
+    "title": "Password minimum length is 6 characters.",
+    "requirement": "Password minimum length is 6 characters.",
+    "action": "Submit valid input for this requirement",
+    "expected": "Requirement is satisfied"
+  },
+  "a5c8d9267c": {
+    "title": "Account is locked after 5 failed login attempts.",
+    "requirement": "Account is locked after 5 failed login attempts.",
+    "action": "Submit valid input for this requirement",
+    "expected": "Requirement is satisfied"
+  },
+  "16e08fb855": {
+    "title": "A logged-in session expires after 30 minutes of inactivity.",
+    "requirement": "A logged-in session expires after 30 minutes of inactivity.",
+    "action": "Submit valid input for this requirement",
+    "expected": "Requirement is satisfied"
+  },
+  "9560a9a0b2": {
+    "title": "Users must be able to log in with their email address and pa",
+    "requirement": "Users must be able to log in with their email address and password.",
+    "action": "Submit valid input for this requirement",
+    "expected": "Requirement is satisfied"
+  },
+  "5d4f7c180d": {
+    "title": "Password must be at least 8 characters long.",
+    "requirement": "Password must be at least 8 characters long.",
+    "action": "Submit valid input for this requirement",
+    "expected": "Requirement is satisfied"
+  },
+  "0da0549e7c": {
+    "title": "The account must be locked after 5 consecutive failed login",
+    "requirement": "The account must be locked after 5 consecutive failed login attempts.",
+    "action": "Submit valid input for this requirement",
+    "expected": "Requirement is satisfied"
+  },
+  "baed5ecc5c": {
+    "title": "A session must expire after 30 minutes of inactivity.",
+    "requirement": "A session must expire after 30 minutes of inactivity.",
+    "action": "Submit valid input for this requirement",
+    "expected": "Requirement is satisfied"
+  }
+}
